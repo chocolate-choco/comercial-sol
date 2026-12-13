@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de control empresarial de Comercial Sol">
+    <title>Comercial Sol | Panel Empresarial</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <h1>COMERCIAL SOL</h1>
+        <p>Panel de Control Empresarial</p>
+        <span id="fechaHora"></span>
+    </header>
+
+    <nav class="navegacion" aria-label="Menu principal">
+        <button class="menu activo" data-vista="inicio">Inicio</button>
+        <button class="menu" data-vista="ventas">Ventas</button>
+        <button class="menu" data-vista="inventario">Inventario</button>
+        <button class="menu" data-vista="empleados">Empleados</button>
+    </nav>
+
+    <main class="contenedor">
+
+        <!-- MODULO DE INICIO -->
+
+        <section id="inicio" class="vista">
+            <h2>Resumen empresarial</h2>
+            <p>Bienvenido al sistema de monitoreo de Comercial Sol.</p>
+
+            <div class="indicadores">
+
+                <article class="tarjeta">
+                    <h3>Ventas mensuales</h3>
+                    <p class="cantidad">$185,000 MXN</p>
+                    <span class="positivo">Incremento del 12.5%</span>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Inventario disponible</h3>
+                    <p class="cantidad">1,250</p>
+                    <span>Unidades disponibles</span>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Rendimiento promedio</h3>
+                    <p class="cantidad">94%</p>
+                    <span class="positivo">Desempeño favorable</span>
+                </article>
+
+            </div>
+
+            <div class="panel">
+                <h3>Comportamiento de ventas</h3>
+                <div class="grafico">
+                    <canvas id="graficoResumen" role="img"
+                    aria-label="Grafico de ventas mensuales"></canvas>
+                </div>
+            </div>
+
+            <button id="btnDetalles" class="boton"
+                aria-expanded="false" aria-controls="detalles">
+                Mostrar información adicional
+            </button>
+
+            <div id="detalles" class="panel" style="display:none;">
+                <h3>Información empresarial</h3>
+                <p>Comercial Sol es una empresa ficticia dedicada a la comercialización de productos.</p>
+                <p>Este panel permite consultar indicadores de ventas, inventario y productividad laboral.</p>
+                <p>Los datos utilizados son simulados con fines académicos.</p>
+            </div>
+        </section>
+
+        <!-- MODULO DE VENTAS -->
+
+        <section id="ventas" class="vista" style="display:none;">
+            <h2>Monitoreo de ventas</h2>
+            <p>Consulta los ingresos mensuales de la empresa.</p>
+
+            <div class="panel">
+                <h3>Ventas por mes</h3>
+                <div class="grafico">
+                    <canvas id="graficoVentas" role="img"
+                    aria-label="Comparacion de ventas mensuales"></canvas>
+                </div>
+                <p id="detalleVenta" aria-live="polite">
+                    Selecciona una barra para consultar sus detalles.
+                </p>
+            </div>
+
+            <div class="panel">
+                <h3>Registro de ventas</h3>
+
+                <div class="tabla-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mes</th>
+                                <th>Ventas (MXN)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Enero</td><td>$110,000</td></tr>
+                            <tr><td>Febrero</td><td>$125,000</td></tr>
+                            <tr><td>Marzo</td><td>$140,000</td></tr>
+                            <tr><td>Abril</td><td>$150,000</td></tr>
+                            <tr><td>Mayo</td><td>$164,444</td></tr>
+                            <tr><td>Junio</td><td>$185,000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULO DE INVENTARIO -->
+
+        <section id="inventario" class="vista" style="display:none;">
+            <h2>Control de inventario</h2>
+            <p>Consulta las existencias y disponibilidad de productos.</p>
+
+            <div class="panel">
+                <label for="buscarProducto">Buscar producto:</label>
+                <input type="search" id="buscarProducto"
+                    placeholder="Escribe el nombre del producto">
+
+                <p id="resultadoBusqueda" aria-live="polite"></p>
+
+                <div class="tabla-responsive">
+                    <table id="tablaInventario">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Existencias</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cuadernos</td>
+                                <td>350</td>
+                                <td class="positivo">Disponible</td>
+                            </tr>
+                            <tr>
+                                <td>Bolígrafos</td>
+                                <td>400</td>
+                                <td class="positivo">Disponible</td>
+                            </tr>
+                            <tr>
+                                <td>Carpetas</td>
+                                <td>200</td>
+                                <td class="positivo">Disponible</td>
+                            </tr>
+                            <tr>
+                                <td>Calculadoras</td>
+                                <td>25</td>
+                                <td class="alerta">Inventario bajo</td>
+                            </tr>
+                            <tr>
+                                <td>Mochilas</td>
+                                <td>275</td>
+                                <td class="positivo">Disponible</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Distribución del inventario</h3>
+                <div class="grafico">
+                    <canvas id="graficoInventario" role="img"
+                    aria-label="Distribucion de productos en inventario"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULO DE EMPLEADOS -->
+
+        <section id="empleados" class="vista" style="display:none;">
+            <h2>Rendimiento de empleados</h2>
+            <p>Evaluación de productividad y cumplimiento de objetivos.</p>
+
+            <div class="panel">
+                <h3>Productividad individual</h3>
+
+                <div class="tabla-responsive">
+                    <table id="tablaEmpleados">
+                        <thead>
+                            <tr>
+                                <th>Empleado</th>
+                                <th>Área</th>
+                                <th>Rendimiento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ana García</td>
+                                <td>Administración</td>
+                                <td>96%</td>
+                            </tr>
+                            <tr>
+                                <td>Carlos López</td>
+                                <td>Ventas</td>
+                                <td>92%</td>
+                            </tr>
+                            <tr>
+                                <td>María Pérez</td>
+                                <td>Inventario</td>
+                                <td>95%</td>
+                            </tr>
+                            <tr>
+                                <td>José Martínez</td>
+                                <td>Logística</td>
+                                <td>93%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Comparación de rendimiento</h3>
+                <div class="grafico">
+                    <canvas id="graficoEmpleados" role="img"
+                    aria-label="Comparacion del rendimiento de empleados"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>Comercial Sol | Panel Empresarial 2026</p>
+        <p>Construcción de Interfaces Web - UDEMEX</p>
+        <p>Proyecto académico con datos simulados.</p>
+    </footer>
+
+    <!-- Bibliotecas externas -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <!-- JavaScript del proyecto -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
