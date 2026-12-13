@@ -123,7 +123,7 @@ $(document).ready(function () {
     function filtrarProductos() {
 
         const busqueda = $("#buscarProducto")
-            .val().toLowerCase().trim();
+            .val().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 
         let encontrados = 0;
 
@@ -131,7 +131,7 @@ $(document).ready(function () {
 
             const producto = $(this)
                 .find("td").first()
-                .text().toLowerCase();
+                .text().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
             const coincide = producto.includes(busqueda);
 
